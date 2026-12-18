@@ -1,0 +1,50 @@
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: my-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - public
+      - internal
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: my-frontend
+    restart: unless-stopped
+    expose:
+      - "3000"
+    networks:
+      - public
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: my-backend
+    restart: unless-stopped
+    expose:
+      - "8080"
+    networks:
+      - internal
+
+networks:
+  public:
+  internal:
+
+volumes:
+  caddy_data:
+  caddy_config:
