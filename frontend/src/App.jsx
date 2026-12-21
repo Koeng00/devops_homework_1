@@ -1,4 +1,4 @@
-
+import { SlArrowRightCircle } from "react-icons/sl";
 import { useState } from 'react'
 import axios from 'axios'
 import './App.css'
@@ -54,7 +54,7 @@ function App() {
           onClick={loadWithAxios}
           disabled={loading}
         >
-          {loading ? 'Connecting...' : 'Call API →'}
+          {loading ? 'Connecting...' : 'Call API '}<span><SlArrowRightCircle/></span>
         </button>
       </section>
 
@@ -66,7 +66,7 @@ function App() {
 
         <div className="endpoint">
           <span>Endpoint</span>
-          <code>localhost:8080/api/v1/hello</code>
+          <code>/api/v1/hello</code>
         </div>
 
         <div className="response-body">
